@@ -1,13 +1,44 @@
 import { useState, useEffect } from 'react'
 import confetti from 'canvas-confetti'
+import AdminPanel from './AdminPanel'
 import './App.css'
+
+const DEFAULT_CONTENT = {
+  title: '🎉 Happy Birthday 🎉',
+  subtitle: 'Oji! 🎂',
+  message: 'Wishing you a day filled with joy, laughter, and amazing moments! 🌟',
+  button1: '🎊 Celebrate!',
+  button2: '🎈 Add Balloon',
+  wish1: '✨ May all your dreams come true!',
+  wish2: '🎵 Celebrate with those you love!',
+  wish3: '💝 You deserve all the happiness!'
+}
 
 function App() {
   const [showMessage, setShowMessage] = useState(false)
   const [balloonCount, setBalloonCount] = useState(0)
+  const [showAdmin, setShowAdmin] = useState(false)
+  const [content, setContent] = useState(() => {
+    const saved = localStorage.getItem('birthdayContent')
+    return saved ? JSON.parse(saved) : DEFAULT_CONTENT
+  })
+  const [candleLit, setCandleLit] = useState(true)
+  const [cakeOpen, setCakeOpen] = useState(false)
 
   useEffect(() => {
     setShowMessage(true)
+  }, [])
+
+  // Admin panel: Press 9 to open
+  useEffect(() => {
+    const handleKeyPress = (e) => {
+      if (e.key === '9') {
+        setShowAdmin(true)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyPress)
+    return () => window.removeEventListener('keydown', handleKeyPress)
   }, [])
 
   const triggerConfetti = () => {
@@ -29,8 +60,51 @@ function App() {
     ))
   }
 
+  const handleSaveContent = (newContent) => {
+    setContent(newContent)
+    localStorage.setItem('birthdayContent', JSON.stringify(newContent))
+    setShowAdmin(false)
+  }
+
+  const resetToDefault = () => {
+    if (window.confirm('Are you sure you want to reset to default content?')) {
+      setContent(DEFAULT_CONTENT)
+      localStorage.setItem('birthdayContent', JSON.stringify(DEFAULT_CONTENT))
+    }
+  }
+
   return (
     <div className="container">
+      {/* Admin Panel */}
+      {showAdmin && (
+        <AdminPanel 
+          onClose={() => setShowAdmin(false)}
+          content={content}
+          onSave={handleSaveContent}
+        />
+      )}
+
+      {/* Candle Toggle Button - Top Right */}
+      <button 
+        className={`candle-icon-btn ${candleLit ? 'lit' : 'unlit'}`}
+        onClick={() => setCandleLit(!candleLit)}
+        title={candleLit ? 'Blow out candle' : 'Light candle'}
+      >
+        {candleLit ? '🔥' : '💨'}
+      </button>
+
+      {/* Cake Toggle Button - Below Candle */}
+      <button 
+        className="cake-icon-btn"
+        onClick={() => {
+          setCakeOpen(!cakeOpen)
+          triggerConfetti()
+        }}
+        title={cakeOpen ? 'Close cake' : 'Open cake'}
+      >
+        {cakeOpen ? '🎂' : '🍰'}
+      </button>
+
       {/* Background balloons */}
       <div className="balloons-container">
         {createBalloons()}
@@ -38,31 +112,39 @@ function App() {
 
       {/* Main content */}
       <div className={`content ${showMessage ? 'show' : ''}`}>
-        <h1 className="title">🎉 Happy Birthday 🎉</h1>
-        <h2 className="subtitle">Oji! 🎂</h2>
+        <h1 className="title">{content.title}</h1>
+        <h2 className="subtitle">{content.subtitle}</h2>
         
-        <div className="cake">
-          <div className="candle"></div>
-          <div className="candle-flame"></div>
-        </div>
+        {cakeOpen ? (
+          <div className="cake-open">
+            <div className="cake-left"></div>
+            <div className="cake-right"></div>
+            {candleLit && <div className="candle-flame candle-flame-open"></div>}
+          </div>
+        ) : (
+          <div className="cake">
+            <div className="candle"></div>
+            {candleLit && <div className="candle-flame"></div>}
+          </div>
+        )}
 
         <p className="message">
-          Wishing you a day filled with joy, laughter, and amazing moments! 🌟
+          {content.message}
         </p>
 
         <div className="button-group">
           <button className="btn btn-primary" onClick={triggerConfetti}>
-            🎊 Celebrate!
+            {content.button1}
           </button>
           <button className="btn btn-secondary" onClick={addBalloon}>
-            🎈 Add Balloon
+            {content.button2}
           </button>
         </div>
 
         <div className="wishes">
-          <p>✨ May all your dreams come true!</p>
-          <p>🎵 Celebrate with those you love!</p>
-          <p>💝 You deserve all the happiness!</p>
+          <p>{content.wish1}</p>
+          <p>{content.wish2}</p>
+          <p>{content.wish3}</p>
         </div>
       </div>
 

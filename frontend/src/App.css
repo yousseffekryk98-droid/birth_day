@@ -19,6 +19,8 @@ body {
   justify-content: center;
   position: relative;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transform: scale(0.85);
+  transform-origin: center;
 }
 
 .content {
@@ -59,7 +61,7 @@ body {
 .cake {
   width: 150px;
   height: 120px;
-  margin: 2rem auto;
+  margin: 4rem auto;
   position: relative;
   background: linear-gradient(to bottom, #8B4513, #A0522D);
   border-radius: 10px;
@@ -83,18 +85,97 @@ body {
   height: 40px;
   background: #FFED4E;
   position: absolute;
-  top: -80px;
+  top: -50px;
   left: 50%;
   transform: translateX(-50%);
   border-radius: 4px;
 }
 
+/* Cake Open - Two Pieces */
+.cake-open {
+  width: 200px;
+  height: 120px;
+  margin: 4rem auto;
+  position: relative;
+  perspective: 1000px;
+}
+
+.cake-left,
+.cake-right {
+  width: 75px;
+  height: 120px;
+  position: absolute;
+  background: linear-gradient(to bottom, #8B4513, #A0522D);
+  border-radius: 5px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: cakeSplit 0.8s ease-out forwards;
+}
+
+.cake-left {
+  left: 0;
+  animation-name: cakeSplitLeft;
+}
+
+.cake-right {
+  right: 0;
+  animation-name: cakeSplitRight;
+}
+
+.cake-left::before,
+.cake-right::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  width: 75px;
+  height: 40px;
+  background: linear-gradient(to bottom, #FFB6D9, #FF69B4);
+  border-radius: 50% 50% 0 0;
+}
+
+.cake-left::before {
+  left: 0;
+  border-radius: 50% 30% 0 0;
+}
+
+.cake-right::before {
+  right: 0;
+  border-radius: 30% 50% 0 0;
+}
+
+@keyframes cakeSplitLeft {
+  from {
+    transform: translateX(0) rotateZ(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-80px) rotateZ(-15deg);
+    opacity: 1;
+  }
+}
+
+@keyframes cakeSplitRight {
+  from {
+    transform: translateX(0) rotateZ(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(80px) rotateZ(15deg);
+    opacity: 1;
+  }
+}
+
+.candle-flame-open {
+  top: auto !important;
+  bottom: -20px !important;
+  animation: flicker 0.3s ease-in-out infinite;
+}
+
 .candle-flame {
-  width: 12px;
-  height: 20px;
+  width: 8px;
+  height: 12px;
   background: linear-gradient(to top, #FF6347, #FFD700);
   position: absolute;
-  top: -100px;
+  top: -160px;
   left: 50%;
   transform: translateX(-50%);
   border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
@@ -152,6 +233,104 @@ body {
 .btn-secondary:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+}
+
+.btn-admin {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.btn-admin:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4);
+}
+
+/* Candle Icon Button - Top Right */
+.candle-icon-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.candle-icon-btn:hover {
+  transform: scale(1.1);
+  border-color: rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.candle-icon-btn.lit {
+  border-color: #FFD700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.candle-icon-btn.lit:hover {
+  border-color: #FF8C00;
+  box-shadow: 0 0 25px rgba(255, 140, 0, 0.6);
+}
+
+.candle-icon-btn.unlit {
+  border-color: #95a5a6;
+  opacity: 0.6;
+}
+
+/* Cake Open Button - Fixed */
+.cake-icon-btn {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 105, 180, 0.6);
+  background: rgba(255, 182, 193, 0.1);
+  backdrop-filter: blur(10px);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cake-icon-btn:hover {
+  transform: scale(1.1);
+  border-color: rgba(255, 105, 180, 1);
+  background: rgba(255, 182, 193, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Cake Open Button */
+.btn-cake {
+  background: linear-gradient(135deg, #FF69B4, #FFB6D9);
+  color: #fff;
+  font-weight: bold;
+}
+
+.btn-cake:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
 }
 
 .wishes {
