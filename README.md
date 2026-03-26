@@ -1,4 +1,4 @@
-# 🎉 Happy Birthday Oji! 🎂
+# 🎉 Happy Birthday ! 🎂
 
 A beautiful birthday celebration website built with **Vite**, **React**, and **C++** backend.
 
