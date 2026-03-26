@@ -5,7 +5,7 @@ import './App.css'
 
 const DEFAULT_CONTENT = {
   title: '🎉 Happy Birthday 🎉',
-  subtitle: 'Oji! 🎂',
+  subtitle: '! 🎂',
   message: 'Wishing you a day filled with joy, laughter, and amazing moments! 🌟',
   button1: '🎊 Celebrate!',
   button2: '🎈 Add Balloon',
