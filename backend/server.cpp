@@ -12,7 +12,7 @@ int main() {
         res.set_header("Access-Control-Allow-Origin", "*");
         res.status = 200;
         res.set_content(R"({
-            "message": "Happy Birthday Oji! 🎉",
+            "message": "Happy Birthday ! 🎉",
             "timestamp": ")" + std::to_string(std::time(nullptr)) + R"(",
             "wishes": [
                 "May all your dreams come true!",
