@@ -1,4 +1,4 @@
-# 🎉 Happy Birthday ! 🎂
+# 🎉 Happy Birthday J! 🎂
 
 A beautiful birthday celebration website built with **Vite**, **React**, and **C++** backend.
 
@@ -19,7 +19,7 @@ A beautiful birthday celebration website built with **Vite**, **React**, and **C
 ## Project Structure
 
 ```
-OJINA/
+J/
 ├── frontend/                 # React + Vite application
 │   ├── src/
 │   │   ├── App.jsx           # Main React component
